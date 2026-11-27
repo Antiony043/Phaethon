@@ -1,0 +1,22 @@
+.{
+    .name = .phaethon,
+    .version = "0.1.0",
+    .fingerprint = 0x9a7fedd9cd930b6,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        ".zigversion",
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "README_ZH.md",
+        "THIRD_PARTY.md",
+        "src",
+        "vendor",
+        "assets",
+        "packaging",
+        "tools",
+    },
+}
