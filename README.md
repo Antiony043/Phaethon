@@ -1,70 +1,70 @@
 # Phaethon
 
-English | [简体中文](README_ZH.md)
+简体中文 | [English](README_EN.md)
 
-![version](https://img.shields.io/badge/version-0.1.0-blue)
+![version](https://img.shields.io/badge/version-0.1.1-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
-A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.4.5`. This is the server core embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
+面向 Windows x64 的独立无界面单人服务端，当前支持客户端版本 `CNBetaWin3.5.0`，也是 [Pyrois](https://github.com/Antiony043/Pyrois) 桌面工作台内置的服务端核心，配合 [Eous](https://github.com/Antiony043/Eous) 客户端补丁使用。
 
-## Download & Quick Start
+## 下载与快速开始
 
-Download `Phaethon-0.1.0-win-x64.zip` from the **[Releases page](https://github.com/Antiony043/Phaethon/releases)** (for the full desktop GUI, see [Pyrois](https://github.com/Antiony043/Pyrois)).
+新手或只需要纯服务端时，**[点击此处前往 Releases 页面下载](https://github.com/Antiony043/Phaethon/releases)** `Phaethon-0.1.1-win-x64.zip`（如需图形桌面管理，请前往 [Pyrois](https://github.com/Antiony043/Pyrois)）。
 
-1. Prepare a compatible `CNBetaWin3.4.5` game client separately.
-2. Extract the server archive to a writable folder and launch `Phaethon.exe` from the directory containing `phaethon.zon` and `assets/cnbeta345/`:
+1. 提前准备好 `CNBetaWin3.5.0` 客户端。
+2. 将服务端压缩包完整解压到可写目录，在包含 `phaethon.zon` 与 `assets/cnbeta350/` 的目录启动：
    ```powershell
    .\Phaethon.exe --manage
    ```
-3. Install the [Eous](https://github.com/Antiony043/Eous) client patch (`Eous.exe` + `Corona.dll`) into your game folder and run `Eous.exe`.
-4. Log in with any local username and password to auto-create an account and enter the city. Type `stop` (or press `Ctrl+C`) in the console when finished so saves flush cleanly.
+3. 将 [Eous](https://github.com/Antiony043/Eous) 补丁（`Eous.exe` 与 `Corona.dll`）复制到游戏目录后运行 `Eous.exe` 启动游戏。
+4. 在登录界面输入任意账号和密码即可自动建号并进城；退出服务端时请在控制台输入 `stop`（或按 `Ctrl+C`）以确保存档完整落盘。
 
-## Features
+## 主要特性
 
-- Local login & isolated multi-account saves
-- Overworld with main-city NPCs and exploration zones
-- Training room, Shiyu Defense & Deadly Assault
-- Agents, W-Engines, Drive Discs, Skins, Awakenings, Dynamic Wallpapers & Quick Teams
-- Interactive `--manage` console & offline read-only save export
-- Built-in local defaults (no manual key generation required)
+- 本地登录与多账号隔离存档
+- 主城 NPC 与大世界探索
+- 自由训练、式舆防卫战与危局强袭战
+- 角色、音擎、驱动盘、时装、觉醒、动态壁纸与快捷配队
+- `--manage` 控制台管理与停服只读导出
+- 内置默认本地测试参数，开箱即用
 
-## Building from Source
+## 从源码构建
 
-Requires Zig `0.17.0` (`.zigversion`): [Windows x86_64](https://ziglang.org/download/0.17.0/zig-x86_64-windows-0.17.0.zip) · [All builds](https://ziglang.org/download/).
+需要 Zig `0.17.0`（见 `.zigversion`）：[Windows x86_64](https://ziglang.org/download/0.17.0/zig-x86_64-windows-0.17.0.zip) · [其他平台](https://ziglang.org/download/)。
 
 ```powershell
 zig version
 zig build -Doptimize=ReleaseFast
 ```
 
-Binaries and assets are written to `zig-out/bin/`.
+产物输出在 `zig-out/bin/` 目录。
 
-## Configuration & CLI
+## 配置与命令行
 
-Loads [packaging/phaethon.zon](packaging/phaethon.zon) by default (`127.0.0.1` ports `20100/TCP`, `12401/TCP`, `20501/UDP`). Built-in test defaults require no extra setup; optionally generate custom local keys with `tools/New-PyroisServerKeys.ps1` and set `keys_path` / `client_secret_path`.
+默认加载 [packaging/phaethon.zon](packaging/phaethon.zon)，监听 `127.0.0.1` 的 `20100/TCP`、`12401/TCP` 与 `20501/UDP`。已内置默认本地参数；如需自定义密钥，可用 `tools/New-PyroisServerKeys.ps1` 生成后在 `phaethon.zon` 中配置 `keys_path` 与 `client_secret_path`。
 
 ```powershell
 .\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--log-file phaethon.log] [--trace-game]
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --export <account-id> --output <export.zon>
 ```
 
-Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `schedule <file.zon>`, `stop`, `help`.
+`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`schedule <file.zon>`、`stop`、`help`。
 
-Tests:
+测试命令：
 
 ```powershell
 zig build test-unit -j1 --summary all
 zig build test-integration -j1 --summary all
 ```
 
-## Acknowledgements & Community
+## 致谢与社区
 
-> **Note:** Phaethon is independently maintained. The author is **not** a member of or affiliated with ReversedRooms.
+> **声明：** 本项目由个人独立维护，**作者并非 ReversedRooms 成员**。
 
-Built on open-source protocol research and game data from **ReversedRooms** and **Xeon** ([remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy) · [CovenantOfDayat/remielle](https://git.xeondev.com/CovenantOfDayat/remielle)). ReversedRooms channels (please report Phaethon issues in this repository):
+协议研究与模板数据参考自 **ReversedRooms** 与 **Xeon**（[remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy) · [CovenantOfDayat/remielle](https://git.xeondev.com/CovenantOfDayat/remielle)）。ReversedRooms 社区（Phaethon 使用问题请直接在本仓库提交 Issue）：
 
 - [Remielle Discord](https://remielle.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
 
-## License
+## 开源许可
 
-Licensed under [AGPL-3.0-only](LICENSE) and provided as-is without warranty. Third-party attributions are in [THIRD_PARTY.md](THIRD_PARTY.md).
+本项目自有源码采用 [AGPL-3.0-only](LICENSE)，按原样提供，不附带任何担保。第三方来源详见 [THIRD_PARTY.md](THIRD_PARTY.md)。

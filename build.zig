@@ -58,7 +58,7 @@ pub fn build(b: *std.Build) void {
     protocol.addImport("wire_desc", wire_desc);
     protocol.addImport("wire_stable", wire_stable);
     protocol.addAnonymousImport("initial_xorpad", .{
-        .root_source_file = b.path("assets/cnbeta345/initial_xorpad.bytes"),
+        .root_source_file = b.path("assets/cnbeta350/initial_xorpad.bytes"),
     });
 
     const game = b.createModule(.{
@@ -104,9 +104,9 @@ pub fn build(b: *std.Build) void {
     });
     const install_server = b.addInstallArtifact(server, .{});
     const install_assets = b.addInstallDirectory(.{
-        .source_dir = b.path("assets/cnbeta345"),
+        .source_dir = b.path("assets/cnbeta350"),
         .install_dir = .bin,
-        .install_subdir = "assets/cnbeta345",
+        .install_subdir = "assets/cnbeta350",
     });
 
     const build_server = b.step("build-server", "Build and install Phaethon and assets");
@@ -188,7 +188,7 @@ pub fn build(b: *std.Build) void {
         unit.root_module.addImport("release", release_module);
         unit.root_module.linkSystemLibrary("ws2_32", .{});
         unit.root_module.addAnonymousImport("initial_xorpad", .{
-            .root_source_file = b.path("assets/cnbeta345/initial_xorpad.bytes"),
+            .root_source_file = b.path("assets/cnbeta350/initial_xorpad.bytes"),
         });
         const test_group = if (std.mem.eql(u8, path, "src/server/core_test.zig")) integration_tests else unit_tests;
         test_group.dependOn(&b.addRunArtifact(unit).step);

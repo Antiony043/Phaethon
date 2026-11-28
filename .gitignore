@@ -1,13 +1,10 @@
-# Zig build output
 .zig-cache/
 zig-out/
 dist/
 
-# Local runtime state and private config
 data/
 private/
 *.log
 
-# Local editor settings
 .idea/
 .vscode/

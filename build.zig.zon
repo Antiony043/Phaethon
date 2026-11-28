@@ -1,6 +1,6 @@
 .{
     .name = .phaethon,
-    .version = "0.1.0",
+    .version = "0.1.1",
     .fingerprint = 0x9a7fedd9cd930b6,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},
@@ -11,7 +11,7 @@
         ".gitattributes",
         "LICENSE",
         "README.md",
-        "README_ZH.md",
+        "README_EN.md",
         "THIRD_PARTY.md",
         "src",
         "vendor",
