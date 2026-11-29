@@ -61,9 +61,9 @@ zig build test-integration -j1 --summary all
 
 > **Note:** Phaethon is independently maintained. The author is **not** a member of or affiliated with ReversedRooms.
 
-Built on open-source protocol research and game data from **ReversedRooms** and **Xeon** ([remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy) · [CovenantOfDayat/remielle](https://git.xeondev.com/CovenantOfDayat/remielle)). ReversedRooms channels (please report Phaethon issues in this repository):
+Built on open-source protocol research and game data from **ReversedRooms** and **Xeon** ([cecilia/cecilia](https://git.xeondev.com/cecilia/cecilia) · [remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy)). ReversedRooms channels (please report Phaethon issues in this repository):
 
-- [Remielle Discord](https://remielle.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
+- [Cecilia Discord](https://cecilia.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
 
 ## License
 

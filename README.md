@@ -19,7 +19,7 @@
 3. 将 [Eous](https://github.com/Antiony043/Eous) 补丁（`Eous.exe` 与 `Corona.dll`）复制到游戏目录后运行 `Eous.exe` 启动游戏。
 4. 在登录界面输入任意账号和密码即可自动建号并进城；退出服务端时请在控制台输入 `stop`（或按 `Ctrl+C`）以确保存档完整落盘。
 
-## 主要特性
+## 已实现的功能
 
 - 本地登录与多账号隔离存档
 - 主城 NPC 与大世界探索
@@ -61,9 +61,9 @@ zig build test-integration -j1 --summary all
 
 > **声明：** 本项目由个人独立维护，**作者并非 ReversedRooms 成员**。
 
-协议研究与模板数据参考自 **ReversedRooms** 与 **Xeon**（[remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy) · [CovenantOfDayat/remielle](https://git.xeondev.com/CovenantOfDayat/remielle)）。ReversedRooms 社区（Phaethon 使用问题请直接在本仓库提交 Issue）：
+协议研究与模板数据参考自 **ReversedRooms** 与 **Xeon**（[cecilia/cecilia](https://git.xeondev.com/cecilia/cecilia) · [remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy)）。ReversedRooms 社区（Phaethon 使用问题请直接在本仓库提交 Issue）：
 
-- [Remielle Discord](https://remielle.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
+- [Cecilia Discord](https://cecilia.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
 
 ## 开源许可
 
