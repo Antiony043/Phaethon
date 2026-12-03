@@ -2,14 +2,14 @@
 
 简体中文 | [English](README_EN.md)
 
-![version](https://img.shields.io/badge/version-0.1.1-blue)
+![version](https://img.shields.io/badge/version-0.2.0-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
 面向 Windows x64 的独立无界面单人服务端，当前支持客户端版本 `CNBetaWin3.5.0`，也是 [Pyrois](https://github.com/Antiony043/Pyrois) 桌面工作台内置的服务端核心，配合 [Eous](https://github.com/Antiony043/Eous) 客户端补丁使用。
 
 ## 下载与快速开始
 
-新手或只需要纯服务端时，**[点击此处前往 Releases 页面下载](https://github.com/Antiony043/Phaethon/releases)** `Phaethon-0.1.1-win-x64.zip`（如需图形桌面管理，请前往 [Pyrois](https://github.com/Antiony043/Pyrois)）。
+新手或只需要纯服务端时，**[点击此处前往 Releases 页面下载](https://github.com/Antiony043/Phaethon/releases)** `Phaethon-0.2.0-win-x64.zip`（如需图形桌面管理，请前往 [Pyrois](https://github.com/Antiony043/Pyrois)）。
 
 1. 提前准备好 `CNBetaWin3.5.0` 客户端。
 2. 将服务端压缩包完整解压到可写目录，在包含 `phaethon.zon` 与 `assets/cnbeta350/` 的目录启动：
@@ -21,11 +21,12 @@
 
 ## 已实现的功能
 
-- 本地登录与多账号隔离存档
+- 本地登录与多账号隔离存档（支持跨用户重建 UID 导入与满配预设）
 - 主城 NPC 与大世界探索
-- 自由训练、式舆防卫战与危局强袭战
-- 角色、音擎、驱动盘、时装、觉醒、动态壁纸与快捷配队
-- `--manage` 控制台管理与停服只读导出
+- 自由训练（支持 VR 拍照活动覆写）、式舆防卫战与危局强袭战（含重开）
+- 角色、音擎、驱动盘（含游戏内锁定/弃置/批量拆解）、时装、觉醒、动态壁纸与快捷配队
+- 拍照模式全解锁与大师模式、鼠键键位持久化及可选测试服语音覆盖（`audio_overlay`）
+- `--manage` 控制台管理与双向 `.zon` 文本存档导出/回导（`--export` / `--import-zon`）
 - 内置默认本地测试参数，开箱即用
 
 ## 从源码构建
