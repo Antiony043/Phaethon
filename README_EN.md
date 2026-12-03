@@ -2,14 +2,14 @@
 
 [简体中文](README.md) | English
 
-![version](https://img.shields.io/badge/version-0.1.1-blue)
+![version](https://img.shields.io/badge/version-0.2.0-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
 A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.0`. This is the server core embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
 
 ## Download & Quick Start
 
-Download `Phaethon-0.1.1-win-x64.zip` from the **[Releases page](https://github.com/Antiony043/Phaethon/releases)** (for the full desktop GUI, see [Pyrois](https://github.com/Antiony043/Pyrois)).
+Download `Phaethon-0.2.0-win-x64.zip` from the **[Releases page](https://github.com/Antiony043/Phaethon/releases)** (for the full desktop GUI, see [Pyrois](https://github.com/Antiony043/Pyrois)).
 
 1. Prepare a compatible `CNBetaWin3.5.0` game client separately.
 2. Extract the server archive to a writable folder and launch `Phaethon.exe` from the directory containing `phaethon.zon` and `assets/cnbeta350/`:
@@ -21,11 +21,12 @@ Download `Phaethon-0.1.1-win-x64.zip` from the **[Releases page](https://github.
 
 ## Features
 
-- Local login & isolated multi-account saves
+- Local login & isolated multi-account saves (with UID-remapped backup import & full-gear starter preset support)
 - Overworld with main-city NPCs and exploration zones
-- Training room, Shiyu Defense & Deadly Assault
-- Agents, W-Engines, Drive Discs, Skins, Awakenings, Dynamic Wallpapers & Quick Teams
-- Interactive `--manage` console & offline read-only save export
+- Training room (with configurable Photo Event override), Shiyu Defense & Deadly Assault (including retry)
+- Agents, W-Engines, Drive Discs (in-game lock/discard/batch dismantle), Skins, Awakenings, Dynamic Wallpapers & Quick Teams
+- Full Photo Mode unlocks & master mode, keyboard/mouse keybind persistence & optional beta `audio_overlay`
+- Interactive `--manage` console & bidirectional `.zon` save export/import (`--export` / `--import-zon`)
 - Built-in local defaults (no manual key generation required)
 
 ## Building from Source
@@ -46,9 +47,10 @@ Loads [packaging/phaethon.zon](packaging/phaethon.zon) by default (`127.0.0.1` p
 ```powershell
 .\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--log-file phaethon.log] [--trace-game]
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --export <account-id> --output <export.zon>
+.\zig-out\bin\Phaethon.exe --config .\phaethon.zon --import-zon <export.zon> [--target-uid <account-id>]
 ```
 
-Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `schedule <file.zon>`, `stop`, `help`.
+`--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `schedule <file.zon>`, `stop`, `help`.
 
 Tests:
 

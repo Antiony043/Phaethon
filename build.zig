@@ -108,10 +108,16 @@ pub fn build(b: *std.Build) void {
         .install_dir = .bin,
         .install_subdir = "assets/cnbeta350",
     });
+    const install_presets = b.addInstallDirectory(.{
+        .source_dir = b.path("assets/presets"),
+        .install_dir = .bin,
+        .install_subdir = "assets/presets",
+    });
 
     const build_server = b.step("build-server", "Build and install Phaethon and assets");
     build_server.dependOn(&install_server.step);
     build_server.dependOn(&install_assets.step);
+    build_server.dependOn(&install_presets.step);
     b.getInstallStep().dependOn(build_server);
 
     const run_server = b.addRunArtifact(server);
@@ -150,47 +156,41 @@ pub fn build(b: *std.Build) void {
 
     unit_tests.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = server_module })).step);
 
-    for ([_][]const u8{
-        "src/protocol/prng.zig",
-        "src/protocol/xorpad_test.zig",
-        "src/protocol/frame_test.zig",
-        "src/protocol/crypto_test.zig",
-        "src/protocol/kcp_test.zig",
-        "src/protocol/protobuf_test.zig",
-        "src/game/ext_proto.zig",
-        "src/game/world.zig",
-        "src/game/assets_test.zig",
-        "src/game/player_test.zig",
-        "src/game/messages_test.zig",
-        "src/server/http_test.zig",
-        "src/server/transport_test.zig",
-        "src/storage/store_test.zig",
-        "src/storage/backups_test.zig",
-        "src/storage/lease_test.zig",
-        "src/server/core.zig",
-        "src/server/config_test.zig",
-        "src/logging_test.zig",
-        "src/server/core_test.zig",
-    }) |path| {
+    const TestSpec = struct {
+        path: []const u8,
+        protocol: bool = true,
+        game: bool = true,
+        store: bool = true,
+        phaethon: bool = true,
+        integration: bool = false,
+    };
+    for ([_]TestSpec{
+        .{ .path = "src/protocol/tests.zig", .protocol = false, .game = false, .store = false, .phaethon = false },
+        .{ .path = "src/game/tests.zig", .game = false, .store = false, .phaethon = false },
+        .{ .path = "src/storage/tests.zig", .store = false, .phaethon = false },
+        .{ .path = "src/server/tests.zig", .phaethon = false },
+        .{ .path = "src/logging_test.zig", .protocol = false, .game = false, .store = false, .phaethon = false },
+        .{ .path = "src/server/core_test.zig", .integration = true },
+    }) |spec| {
         const unit = b.addTest(.{ .root_module = b.createModule(.{
-            .root_source_file = b.path(path),
+            .root_source_file = b.path(spec.path),
             .target = target,
             .optimize = optimize,
         }) });
         unit.root_module.addImport("wire_types", wire_types);
         unit.root_module.addImport("wire_desc", wire_desc);
         unit.root_module.addImport("wire_stable", wire_stable);
-        unit.root_module.addImport("protocol", protocol);
-        unit.root_module.addImport("game", game);
-        unit.root_module.addImport("store", store);
-        unit.root_module.addImport("phaethon", phaethon);
+        if (spec.protocol) unit.root_module.addImport("protocol", protocol);
+        if (spec.game) unit.root_module.addImport("game", game);
+        if (spec.store) unit.root_module.addImport("store", store);
+        if (spec.phaethon) unit.root_module.addImport("phaethon", phaethon);
         unit.root_module.addImport("logging", logging);
         unit.root_module.addImport("release", release_module);
         unit.root_module.linkSystemLibrary("ws2_32", .{});
         unit.root_module.addAnonymousImport("initial_xorpad", .{
             .root_source_file = b.path("assets/cnbeta350/initial_xorpad.bytes"),
         });
-        const test_group = if (std.mem.eql(u8, path, "src/server/core_test.zig")) integration_tests else unit_tests;
+        const test_group = if (spec.integration) integration_tests else unit_tests;
         test_group.dependOn(&b.addRunArtifact(unit).step);
     }
 }
