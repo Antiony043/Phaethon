@@ -46,9 +46,10 @@ Loads [packaging/phaethon.zon](packaging/phaethon.zon) by default (`127.0.0.1` p
 ```powershell
 .\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--log-file phaethon.log] [--trace-game]
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --export <account-id> --output <export.zon>
+.\zig-out\bin\Phaethon.exe --config .\phaethon.zon --import-zon <export.zon> [--target-uid <account-id>]
 ```
 
-Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `schedule <file.zon>`, `stop`, `help`.
+`--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `schedule <file.zon>`, `stop`, `help`.
 
 Tests:
 

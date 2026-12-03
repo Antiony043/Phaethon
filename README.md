@@ -46,9 +46,10 @@ zig build -Doptimize=ReleaseFast
 ```powershell
 .\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--log-file phaethon.log] [--trace-game]
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --export <account-id> --output <export.zon>
+.\zig-out\bin\Phaethon.exe --config .\phaethon.zon --import-zon <export.zon> [--target-uid <account-id>]
 ```
 
-`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`schedule <file.zon>`、`stop`、`help`。
+`--import-zon` 在停服独占锁下校验所有玩家模板与引用后原子写盘，保留目标账号原登录凭据并在 `backups/` 自动留存导入前备份。`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`schedule <file.zon>`、`stop`、`help`。
 
 测试命令：
 
