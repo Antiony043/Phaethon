@@ -2,14 +2,14 @@
 
 简体中文 | [English](README_EN.md)
 
-![version](https://img.shields.io/badge/version-0.2.1-blue)
+![version](https://img.shields.io/badge/version-0.2.2-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
 面向 Windows x64 的独立无界面单人服务端，当前支持客户端版本 `CNBetaWin3.5.1`，也是 [Pyrois](https://github.com/Antiony043/Pyrois) 桌面工作台内置的服务端核心，配合 [Eous](https://github.com/Antiony043/Eous) 客户端补丁使用。
 
 ## 下载与快速开始
 
-新手或只需要纯服务端时，**[点击此处前往 Releases 页面下载](https://github.com/Antiony043/Phaethon/releases)** `Phaethon-0.2.1-win-x64.zip`（如需图形桌面管理，请前往 [Pyrois](https://github.com/Antiony043/Pyrois)）。
+新手或只需要纯服务端时，**[点击此处前往 Releases 页面下载](https://github.com/Antiony043/Phaethon/releases)** `Phaethon-0.2.2-win-x64.zip`（如需图形桌面管理，请前往 [Pyrois](https://github.com/Antiony043/Pyrois)）。
 
 1. 提前准备好 `CNBetaWin3.5.1` 客户端。
 2. 将服务端压缩包完整解压到可写目录，在包含 `phaethon.zon` 与 `assets/cnbeta350/` 的目录启动：
