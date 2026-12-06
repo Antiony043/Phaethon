@@ -4,7 +4,7 @@ Original Phaethon code is licensed under [AGPL-3.0-only](LICENSE) (`Copyright (C
 
 | Component | Source & License |
 |---|---|
-| Remielle / Cecilia (`remielle/remielle-legacy` `2c45ce6b`, `7491865`; `CovenantOfDayat/zinni`, formerly `cecilia/cecilia` / `CovenantOfDayat/remielle`, `cfc875dc`) | Protocol definitions, initial xorpad, 35 verbatim inputs + 10 derived templates ([vendor/remielle/SOURCE.json](vendor/remielle/SOURCE.json)), default test RSA keys/secrets, and adapted logic; AGPL-3.0 ([vendor/remielle/LICENSE](vendor/remielle/LICENSE)) |
+| Remielle / Zinni (`remielle/remielle-legacy` `2c45ce6b`, `7491865`; `CovenantOfDayat/zinni`, formerly `cecilia/cecilia` / `CovenantOfDayat/remielle`, `8d5790ec`, `cfc875dc`) | Protocol definitions, initial xorpad, 22 verbatim inputs + 23 converted/derived templates ([vendor/remielle/SOURCE.json](vendor/remielle/SOURCE.json)), default test RSA keys/secrets, and adapted logic; AGPL-3.0 ([vendor/remielle/LICENSE](vendor/remielle/LICENSE)) |
 | Client public key parameter | `src/protocol/fixtures/crypto/client-public.bin` (`5ba34ba3...`), AGPL-3.0 |
 | Zig & runtime libraries | Zig (MIT); mingw-w64 |
 
