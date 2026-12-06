@@ -5,7 +5,7 @@
 ![version](https://img.shields.io/badge/version-0.2.2-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
-A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.1`. This is the server core embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
+A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.1`. Protocol definitions and game data build on open-source research by **ReversedRooms** ([Zinni](https://git.xeondev.com/CovenantOfDayat/zinni)). Phaethon focuses on isolated binary save/backup management and server tooling; it is embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
 
 ## Download & Quick Start
 
@@ -65,7 +65,7 @@ zig build test-integration -j1 --summary all
 
 Built on open-source protocol research and game data from **ReversedRooms** and **Xeon** ([CovenantOfDayat/zinni](https://git.xeondev.com/CovenantOfDayat/zinni) · [remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy)). ReversedRooms channels (please report Phaethon issues in this repository):
 
-- [Cecilia Discord](https://cecilia.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
+- [Zinni Discord](https://cecilia.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
 
 ## License
 
