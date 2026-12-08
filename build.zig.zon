@@ -1,6 +1,6 @@
 .{
     .name = .phaethon,
-    .version = "0.2.2",
+    .version = "0.2.3",
     .fingerprint = 0x9a7fedd9cd930b6,
     .minimum_zig_version = "0.17.1",
     .dependencies = .{},

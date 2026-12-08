@@ -2,14 +2,14 @@
 
 [简体中文](README.md) | English
 
-![version](https://img.shields.io/badge/version-0.2.2-blue)
+![version](https://img.shields.io/badge/version-0.2.3-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
 A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.1`. Protocol definitions and game data build on open-source research by **ReversedRooms** ([Zigie](https://git.xeondev.com/RiduTimes/zigie)). Phaethon focuses on isolated binary save/backup management and server tooling; it is embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
 
 ## Download & Quick Start
 
-Download `Phaethon-0.2.2-win-x64.zip` from the **[Releases page](https://github.com/Antiony043/Phaethon/releases)** (for the full desktop GUI, see [Pyrois](https://github.com/Antiony043/Pyrois)).
+Download `Phaethon-0.2.3-win-x64.zip` from the **[Releases page](https://github.com/Antiony043/Phaethon/releases)** (for the full desktop GUI, see [Pyrois](https://github.com/Antiony043/Pyrois)).
 
 1. Prepare a compatible `CNBetaWin3.5.1` game client separately.
 2. Extract the server archive to a writable folder and launch `Phaethon.exe` from the directory containing `phaethon.zon` and `assets/cnbeta350/`:
