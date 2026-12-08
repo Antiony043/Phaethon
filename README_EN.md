@@ -25,7 +25,7 @@ Download `Phaethon-0.2.2-win-x64.zip` from the **[Releases page](https://github.
 - Overworld with main-city NPCs and exploration zones
 - Training room (with configurable Photo Event override), Shiyu Defense & Deadly Assault (including retry)
 - Agents, W-Engines, Drive Discs (in-game lock/discard/batch dismantle), Skins, Awakenings, Dynamic Wallpapers & Quick Teams
-- Full Photo Mode unlocks & master mode, keyboard/mouse keybind persistence & optional beta `audio_overlay`
+- Full Photo Mode unlocks & master mode, keyboard/mouse keybind persistence, flexible voice pack overlay (keep current / latest / off) & external hotfix override (`hotfix.zon`)
 - Interactive `--manage` console & bidirectional `.zon` save export/import (`--export` / `--import-zon`)
 - Built-in local defaults (no manual key generation required)
 
@@ -42,12 +42,16 @@ Binaries and assets are written to `zig-out/bin/`.
 
 ## Configuration & CLI
 
-Loads [packaging/phaethon.zon](packaging/phaethon.zon) by default (`127.0.0.1` ports `20100/TCP`, `12401/TCP`, `20501/UDP`). Built-in test defaults require no extra setup; optionally generate custom local keys with `tools/New-PyroisServerKeys.ps1` and set `keys_path` / `client_secret_path`.
+Loads [packaging/phaethon.zon](packaging/phaethon.zon) (and an optional external [packaging/hotfix.zon](packaging/hotfix.zon)) by default (`127.0.0.1` ports `20100/TCP`, `12401/TCP`, `20501/UDP`). Built-in test defaults require no extra setup; optionally generate custom local keys with `tools/New-PyroisServerKeys.ps1` and set `keys_path` / `client_secret_path`.
 
 ```powershell
 .\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--log-file phaethon.log] [--trace-game]
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --export <account-id> --output <export.zon>
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --import-zon <export.zon> [--target-uid <account-id>]
+.\zig-out\bin\Phaethon.exe --hotfix-status
+.\zig-out\bin\Phaethon.exe --fetch-hotfix [url] [--apply] [--keep-audio-overlay]
+.\zig-out\bin\Phaethon.exe --import-hotfix <file> [--keep-audio-overlay]
+.\zig-out\bin\Phaethon.exe --reset-hotfix
 ```
 
 `--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `schedule <file.zon>`, `stop`, `help`.

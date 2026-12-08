@@ -86,6 +86,7 @@ pub fn build(b: *std.Build) void {
     phaethon.addImport("store", store);
     phaethon.addImport("release", release_module);
     phaethon.linkSystemLibrary("ws2_32", .{});
+    phaethon.linkSystemLibrary("winhttp", .{ .use_pkg_config = .no });
 
     const server_module = b.createModule(.{
         .root_source_file = b.path("src/server/main.zig"),
@@ -187,6 +188,7 @@ pub fn build(b: *std.Build) void {
         unit.root_module.addImport("logging", logging);
         unit.root_module.addImport("release", release_module);
         unit.root_module.linkSystemLibrary("ws2_32", .{});
+        unit.root_module.linkSystemLibrary("winhttp", .{ .use_pkg_config = .no });
         unit.root_module.addAnonymousImport("initial_xorpad", .{
             .root_source_file = b.path("assets/cnbeta350/initial_xorpad.bytes"),
         });
