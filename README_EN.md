@@ -5,7 +5,7 @@
 ![version](https://img.shields.io/badge/version-0.2.2-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
-A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.1`. Protocol definitions and game data build on open-source research by **ReversedRooms** ([Zinni](https://git.xeondev.com/CovenantOfDayat/zinni)). Phaethon focuses on isolated binary save/backup management and server tooling; it is embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
+A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.1`. Protocol definitions and game data build on open-source research by **ReversedRooms** ([Zigie](https://git.xeondev.com/RiduTimes/zigie)). Phaethon focuses on isolated binary save/backup management and server tooling; it is embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
 
 ## Download & Quick Start
 
@@ -31,7 +31,7 @@ Download `Phaethon-0.2.2-win-x64.zip` from the **[Releases page](https://github.
 
 ## Building from Source
 
-Requires Zig `0.17.0` (`.zigversion`): [Windows x86_64](https://ziglang.org/download/0.17.0/zig-x86_64-windows-0.17.0.zip) · [All builds](https://ziglang.org/download/).
+Requires Zig `0.17.1` (`.zigversion`): [Windows x86_64](https://ziglang.org/download/0.17.1/zig-x86_64-windows-0.17.1.zip) · [All builds](https://ziglang.org/download/).
 
 ```powershell
 zig version
@@ -67,9 +67,9 @@ zig build test-integration -j1 --summary all
 
 > **Note:** Phaethon is independently maintained. The author is **not** a member of or affiliated with ReversedRooms.
 
-Built on open-source protocol research and game data from **ReversedRooms** and **Xeon** ([CovenantOfDayat/zinni](https://git.xeondev.com/CovenantOfDayat/zinni) · [remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy)). ReversedRooms channels (please report Phaethon issues in this repository):
+Built on open-source protocol research and game data from **ReversedRooms** and **Xeon** ([RiduTimes/zigie](https://git.xeondev.com/RiduTimes/zigie) · [remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy)). ReversedRooms channels (please report Phaethon issues in this repository):
 
-- [Zinni Discord](https://cecilia.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
+- [Zigie Discord](https://cecilia.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
 
 ## License
 

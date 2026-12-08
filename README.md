@@ -5,7 +5,7 @@
 ![version](https://img.shields.io/badge/version-0.2.2-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
-面向 Windows x64 的独立无界面单人服务端，当前支持客户端版本 `CNBetaWin3.5.1`。协议定义与游戏数据基于 **ReversedRooms** 开源项目 [Zinni](https://git.xeondev.com/CovenantOfDayat/zinni) 的研究成果；Phaethon 专注于独立二进制存档/备份与管理接口，也是 [Pyrois](https://github.com/Antiony043/Pyrois) 桌面工作台内置的服务端核心，配合 [Eous](https://github.com/Antiony043/Eous) 客户端补丁使用。
+面向 Windows x64 的独立无界面单人服务端，当前支持客户端版本 `CNBetaWin3.5.1`。协议定义与游戏数据基于 **ReversedRooms** 开源项目 [Zigie](https://git.xeondev.com/RiduTimes/zigie) 的研究成果；Phaethon 专注于独立二进制存档/备份与管理接口，也是 [Pyrois](https://github.com/Antiony043/Pyrois) 桌面工作台内置的服务端核心，配合 [Eous](https://github.com/Antiony043/Eous) 客户端补丁使用。
 
 ## 下载与快速开始
 
@@ -31,7 +31,7 @@
 
 ## 从源码构建
 
-需要 Zig `0.17.0`（见 `.zigversion`）：[Windows x86_64](https://ziglang.org/download/0.17.0/zig-x86_64-windows-0.17.0.zip) · [其他平台](https://ziglang.org/download/)。
+需要 Zig `0.17.1`（见 `.zigversion`）：[Windows x86_64](https://ziglang.org/download/0.17.1/zig-x86_64-windows-0.17.1.zip) · [其他平台](https://ziglang.org/download/)。
 
 ```powershell
 zig version
@@ -67,9 +67,9 @@ zig build test-integration -j1 --summary all
 
 > **声明：** 本项目由个人独立维护，**作者并非 ReversedRooms 成员**。
 
-协议研究与模板数据参考自 **ReversedRooms** 与 **Xeon**（[CovenantOfDayat/zinni](https://git.xeondev.com/CovenantOfDayat/zinni) · [remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy)）。ReversedRooms 社区（Phaethon 使用问题请直接在本仓库提交 Issue）：
+协议研究与模板数据参考自 **ReversedRooms** 与 **Xeon**（[RiduTimes/zigie](https://git.xeondev.com/RiduTimes/zigie) · [remielle/remielle-legacy](https://git.xeondev.com/remielle/remielle-legacy)）。ReversedRooms 社区（Phaethon 使用问题请直接在本仓库提交 Issue）：
 
-- [Zinni Discord](https://cecilia.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
+- [Zigie Discord](https://cecilia.xeondev.com) · [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
 
 ## 开源许可
 
