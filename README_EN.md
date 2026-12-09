@@ -23,7 +23,7 @@ Download `Phaethon-0.2.3-win-x64.zip` from the **[Releases page](https://github.
 
 - Local login & isolated multi-account saves (with UID-remapped backup import & full-gear starter preset support)
 - Overworld with main-city NPCs and exploration zones
-- Training room (with configurable Photo Event override), Shiyu Defense & Deadly Assault (including retry)
+- Training room (with configurable Photo Event override), Routine Cleanup, Notorious Hunt, Shiyu Defense & Deadly Assault (including retry)
 - Agents, W-Engines, Drive Discs (in-game lock/discard/batch dismantle), Skins, Awakenings, Dynamic Wallpapers & Quick Teams
 - Full Photo Mode unlocks & master mode, keyboard/mouse keybind persistence, flexible voice pack overlay (keep current / latest / off) & external hotfix override (`hotfix.zon`)
 - Interactive `--manage` console & bidirectional `.zon` save export/import (`--export` / `--import-zon`)
