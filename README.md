@@ -42,7 +42,7 @@ zig build -Doptimize=ReleaseFast
 
 ## 配置与命令行
 
-默认加载 [packaging/phaethon.zon](packaging/phaethon.zon)（以及可选的外置热更 [packaging/hotfix.zon](packaging/hotfix.zon)），监听 `127.0.0.1` 的 `20100/TCP`、`12401/TCP` 与 `20501/UDP`。已内置默认本地参数；如需自定义密钥，可用 `tools/New-PyroisServerKeys.ps1` 生成后在 `phaethon.zon` 中配置 `keys_path` 与 `client_secret_path`。
+默认读取可执行文件同目录的 `phaethon.zon`（配置模板见 [packaging/phaethon.zon](packaging/phaethon.zon)，可选外置热更模板见 [packaging/hotfix.zon](packaging/hotfix.zon)），监听 `127.0.0.1` 的 `20100/TCP`、`12401/TCP` 与 `20501/UDP`。已内置默认本地参数；如需自定义密钥，可用 `tools/New-PyroisServerKeys.ps1` 生成后在 `phaethon.zon` 中配置 `keys_path` 与 `client_secret_path`。
 
 ```powershell
 .\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--log-file phaethon.log] [--trace-game]
