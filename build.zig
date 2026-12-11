@@ -123,11 +123,22 @@ pub fn build(b: *std.Build) void {
         .root_module = server_module,
     });
     const install_server = b.addInstallArtifact(server, .{});
-    const install_assets = b.addInstallDirectory(.{
-        .source_dir = b.path("assets/cnbeta350"),
+    const install_assets_bincfg = b.addInstallDirectory(.{
+        .source_dir = b.path("assets/cnbeta350/bincfg"),
         .install_dir = .bin,
-        .install_subdir = "assets/cnbeta350",
+        .install_subdir = "assets/cnbeta350/bincfg",
     });
+    const install_assets_graphs = b.addInstallDirectory(.{
+        .source_dir = b.path("assets/cnbeta350/graphs"),
+        .install_dir = .bin,
+        .install_subdir = "assets/cnbeta350/graphs",
+    });
+    const install_assets_world = b.addInstallDirectory(.{
+        .source_dir = b.path("assets/cnbeta350/world"),
+        .install_dir = .bin,
+        .install_subdir = "assets/cnbeta350/world",
+    });
+    const install_assets_xorpad = b.addInstallFile(b.path("assets/cnbeta350/initial_xorpad.bytes"), "bin/assets/cnbeta350/initial_xorpad.bytes");
     const template_compiler = b.addExecutable(.{
         .name = "compile-templates",
         .root_module = b.createModule(.{
@@ -157,7 +168,10 @@ pub fn build(b: *std.Build) void {
 
     const build_server = b.step("build-server", "Build and install Phaethon and assets");
     build_server.dependOn(&install_server.step);
-    build_server.dependOn(&install_assets.step);
+    build_server.dependOn(&install_assets_bincfg.step);
+    build_server.dependOn(&install_assets_graphs.step);
+    build_server.dependOn(&install_assets_world.step);
+    build_server.dependOn(&install_assets_xorpad.step);
     build_server.dependOn(&install_templates.step);
     build_server.dependOn(&install_presets.step);
     b.getInstallStep().dependOn(build_server);
