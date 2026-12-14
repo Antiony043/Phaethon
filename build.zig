@@ -38,7 +38,7 @@ pub fn build(b: *std.Build) void {
         .root_module = b.createModule(.{
             .root_source_file = b.path("tools/prune_proto.zig"),
             .target = b.graph.host,
-            .optimize = .ReleaseSmall,
+            .optimize = .small,
         }),
     });
     const prune_proto = b.addRunArtifact(proto_pruner);
@@ -104,7 +104,7 @@ pub fn build(b: *std.Build) void {
     phaethon.addImport("game", game);
     phaethon.addImport("store", store);
     phaethon.addImport("release", release_module);
-    phaethon.linkSystemLibrary("ws2_32", .{});
+    phaethon.linkSystemLibrary("ws2_32", .{ .use_pkg_config = .no });
     phaethon.linkSystemLibrary("winhttp", .{ .use_pkg_config = .no });
 
     const server_module = b.createModule(.{
@@ -138,19 +138,18 @@ pub fn build(b: *std.Build) void {
         .install_dir = .bin,
         .install_subdir = "assets/cnbeta350/world",
     });
-    const install_assets_xorpad = b.addInstallFile(b.path("assets/cnbeta350/initial_xorpad.bytes"), "bin/assets/cnbeta350/initial_xorpad.bytes");
     const template_compiler = b.addExecutable(.{
         .name = "compile-templates",
         .root_module = b.createModule(.{
             .root_source_file = b.path("tools/compile_templates.zig"),
             .target = b.graph.host,
-            .optimize = .ReleaseSmall,
+            .optimize = .small,
             .imports = &.{.{
                 .name = "assets",
                 .module = b.createModule(.{
                     .root_source_file = b.path("src/game/assets.zig"),
                     .target = b.graph.host,
-                    .optimize = .ReleaseSmall,
+                    .optimize = .small,
                 }),
             }},
         }),
@@ -171,7 +170,6 @@ pub fn build(b: *std.Build) void {
     build_server.dependOn(&install_assets_bincfg.step);
     build_server.dependOn(&install_assets_graphs.step);
     build_server.dependOn(&install_assets_world.step);
-    build_server.dependOn(&install_assets_xorpad.step);
     build_server.dependOn(&install_templates.step);
     build_server.dependOn(&install_presets.step);
     b.getInstallStep().dependOn(build_server);
@@ -252,7 +250,7 @@ pub fn build(b: *std.Build) void {
         if (spec.logging) unit.root_module.addImport("logging", logging);
         if (spec.release) unit.root_module.addImport("release", release_module);
         if (spec.net_libs) {
-            unit.root_module.linkSystemLibrary("ws2_32", .{});
+            unit.root_module.linkSystemLibrary("ws2_32", .{ .use_pkg_config = .no });
             unit.root_module.linkSystemLibrary("winhttp", .{ .use_pkg_config = .no });
         }
         const test_group = if (spec.integration) integration_tests else unit_tests;

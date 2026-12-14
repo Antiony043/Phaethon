@@ -2,14 +2,14 @@
 
 [简体中文](README.md) | English
 
-![version](https://img.shields.io/badge/version-0.2.4-blue)
+![version](https://img.shields.io/badge/version-0.2.5-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
 A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.1`. Protocol definitions and game data build on open-source research by **ReversedRooms** (see [THIRD_PARTY.md](THIRD_PARTY.md) for upstream repositories and pinned commits). Phaethon focuses on isolated binary save/backup management and server tooling; it is embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
 
 ## Download & Quick Start
 
-Download `Phaethon-0.2.4-win-x64.zip` from the **[Releases page](https://github.com/Antiony043/Phaethon/releases)** (for the full desktop GUI, see [Pyrois](https://github.com/Antiony043/Pyrois)).
+Download `Phaethon-0.2.5-win-x64.zip` from the **[Releases page](https://github.com/Antiony043/Phaethon/releases)** (for the full desktop GUI, see [Pyrois](https://github.com/Antiony043/Pyrois)).
 
 1. Prepare a compatible `CNBetaWin3.5.1` game client separately.
 2. Extract the server archive to a writable folder and launch `Phaethon.exe` from the directory containing `phaethon.zon` and `assets/cnbeta350/`:
@@ -21,9 +21,9 @@ Download `Phaethon-0.2.4-win-x64.zip` from the **[Releases page](https://github.
 
 ## Features
 
-- Local login & isolated multi-account saves (with UID-remapped backup import & full-gear starter preset support)
-- Overworld with main-city NPCs and exploration zones
-- Training room (with configurable Photo Event override), Routine Cleanup, Notorious Hunt, Shiyu Defense & Deadly Assault (including retry)
+- Local login, immediate save on active logout & isolated multi-account saves (with UID-remapped backup import & full-gear starter preset support)
+- Overworld with main-city NPCs and exploration zones (including Bangboo support in open-world teams)
+- Training room (with configurable Photo Event override), Routine Cleanup & Notorious Hunt (with Bangboo support), Shiyu Defense & Deadly Assault (including retry)
 - Agents, W-Engines, Drive Discs (in-game lock/discard/batch dismantle), Skins, Awakenings, Dynamic Wallpapers & Quick Teams
 - Full Photo Mode unlocks & master mode, keyboard/mouse keybind persistence, flexible voice pack overlay (keep current / latest / off) & external hotfix override (`hotfix.zon`)
 - Interactive `--manage` console & bidirectional `.zon` save export/import (`--export` / `--import-zon`)
