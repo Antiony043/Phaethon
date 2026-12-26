@@ -5,7 +5,7 @@
 ![version](https://img.shields.io/badge/version-0.2.6-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
-A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.3` (`-Dclient_version=cnbeta351` is also supported for `CNBetaWin3.5.1`). Protocol definitions and game data build on open-source research by **ReversedRooms** (see [THIRD_PARTY.md](THIRD_PARTY.md) for upstream repositories and pinned commits). Phaethon focuses on isolated binary save/backup management and server tooling; it is embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
+A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.3`. Protocol definitions and game data build on open-source research by **ReversedRooms** (see [THIRD_PARTY.md](THIRD_PARTY.md) for upstream repositories and pinned commits). Phaethon focuses on isolated binary save/backup management and server tooling; it is embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
 
 ## Download & Quick Start
 
@@ -54,7 +54,7 @@ Loads `phaethon.zon` beside the executable by default (template: [packaging/phae
 .\zig-out\bin\Phaethon.exe --reset-hotfix
 ```
 
-`--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `schedule <file.zon>`, `stop`, `help`.
+`--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `battles [1..16]`, `battles export <1..16> <prefix>`, `loadout export <UID> <file.zon> <avatar1> ...`, `loadout apply <UID> <file.zon>`, `schedule <file.zon>`, `practice off | <zone> <layer> [buff]`, `stop`, `help`.
 
 Tests:
 

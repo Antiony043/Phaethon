@@ -5,7 +5,7 @@
 ![version](https://img.shields.io/badge/version-0.2.6-blue)
 ![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
 
-面向 Windows x64 的独立无界面单人服务端，当前支持客户端版本 `CNBetaWin3.5.3`（并支持通过 `-Dclient_version=cnbeta351` 构建 `CNBetaWin3.5.1` 兼容版本）。协议定义与游戏数据基于 **ReversedRooms** 开源项目的研究成果（上游仓库与固定提交见 [THIRD_PARTY.md](THIRD_PARTY.md)）；Phaethon 专注于独立二进制存档/备份与管理接口，也是 [Pyrois](https://github.com/Antiony043/Pyrois) 桌面工作台内置的服务端核心，配合 [Eous](https://github.com/Antiony043/Eous) 客户端补丁使用。
+面向 Windows x64 的独立无界面单人服务端，当前支持客户端版本 `CNBetaWin3.5.3`。协议定义与游戏数据基于 **ReversedRooms** 开源项目的研究成果（上游仓库与固定提交见 [THIRD_PARTY.md](THIRD_PARTY.md)）；Phaethon 专注于独立二进制存档/备份与管理接口，也是 [Pyrois](https://github.com/Antiony043/Pyrois) 桌面工作台内置的服务端核心，配合 [Eous](https://github.com/Antiony043/Eous) 客户端补丁使用。
 
 ## 下载与快速开始
 
@@ -54,7 +54,7 @@ zig build -Doptimize=ReleaseFast
 .\zig-out\bin\Phaethon.exe --reset-hotfix
 ```
 
-`--import-zon` 在停服独占锁下校验所有玩家模板与引用后原子写盘，保留目标账号原登录凭据并在 `backups/` 自动留存导入前备份。`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`schedule <file.zon>`、`stop`、`help`。
+`--import-zon` 在停服独占锁下校验所有玩家模板与引用后原子写盘，保留目标账号原登录凭据并在 `backups/` 自动留存导入前备份。`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`battles [1..16]`、`battles export <1..16> <prefix>`、`loadout export <UID> <file.zon> <avatar1> ...`、`loadout apply <UID> <file.zon>`、`schedule <file.zon>`、`practice off | <zone> <layer> [buff]`、`stop`、`help`。
 
 测试命令：
 

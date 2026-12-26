@@ -34,18 +34,12 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    const ClientVersion = enum { cnbeta351, cnbeta353 };
-    const client_version = b.option(ClientVersion, "client_version", "Target client protocol version (default: cnbeta353)") orelse .cnbeta353;
-    const protocol_options = b.addOptions();
-    protocol_options.addOption(ClientVersion, "client_version", client_version);
-    const protocol_options_module = protocol_options.createModule();
 
     const protocol = b.createModule(.{
         .root_source_file = b.path("src/protocol/root.zig"),
         .target = target,
         .optimize = optimize,
     });
-    protocol.addImport("protocol_options", protocol_options_module);
     protocol.addAnonymousImport("initial_xorpad", .{
         .root_source_file = b.path(default_assets_subdir ++ "/initial_xorpad.bytes"),
     });
