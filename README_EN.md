@@ -54,7 +54,7 @@ Loads `phaethon.zon` beside the executable by default (template: [packaging/phae
 .\zig-out\bin\Phaethon.exe --reset-hotfix
 ```
 
-`--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `battles [1..16]`, `battles export <1..16> <prefix>`, `loadout export <UID> <file.zon> <avatar1> ...`, `loadout apply <UID> <file.zon>`, `schedule <file.zon>`, `practice off | <zone> <layer> [buff]`, `stop`, `help`.
+`--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `battles [1..16]`, `battles export <1..16> <prefix>`, `loadout export <UID> <file.zon> <avatar1> ...`, `loadout apply <UID> <file.zon>`, `cleanup-discs preview|apply <UID> <trashed|unequipped>`, `schedule <file.zon>`, `practice off | <zone> <layer> [buff]`, `stop`, `help`.
 
 Tests:
 

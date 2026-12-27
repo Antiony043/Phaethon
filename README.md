@@ -54,7 +54,7 @@ zig build -Doptimize=ReleaseFast
 .\zig-out\bin\Phaethon.exe --reset-hotfix
 ```
 
-`--import-zon` 在停服独占锁下校验所有玩家模板与引用后原子写盘，保留目标账号原登录凭据并在 `backups/` 自动留存导入前备份。`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`battles [1..16]`、`battles export <1..16> <prefix>`、`loadout export <UID> <file.zon> <avatar1> ...`、`loadout apply <UID> <file.zon>`、`schedule <file.zon>`、`practice off | <zone> <layer> [buff]`、`stop`、`help`。
+`--import-zon` 在停服独占锁下校验所有玩家模板与引用后原子写盘，保留目标账号原登录凭据并在 `backups/` 自动留存导入前备份。`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`battles [1..16]`、`battles export <1..16> <prefix>`、`loadout export <UID> <file.zon> <avatar1> ...`、`loadout apply <UID> <file.zon>`、`cleanup-discs preview|apply <UID> <trashed|unequipped>`、`schedule <file.zon>`、`practice off | <zone> <layer> [buff]`、`stop`、`help`。
 
 测试命令：
 
