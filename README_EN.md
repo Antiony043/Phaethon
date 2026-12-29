@@ -23,7 +23,7 @@ Download `Phaethon-0.2.6-win-x64.zip` from the **[Releases page](https://github.
 
 - Local login, immediate save on active logout & isolated multi-account saves (with UID-remapped backup import & full-gear starter preset support)
 - Overworld with main-city NPCs and exploration zones (including Bangboo support in open-world teams)
-- Training room (with configurable Photo Event override), Routine Cleanup & Notorious Hunt (with Bangboo support), Shiyu Defense & Deadly Assault (including retry)
+- Training room (with configurable Photo Event override), Routine Cleanup & Notorious Hunt (with Bangboo support), Shiyu Defense (with Critical Node rotation control) & Deadly Assault (including retry and Trial/Extreme rotation control)
 - Agents, W-Engines, Drive Discs (in-game lock/discard/batch dismantle), Skins, Awakenings, Dynamic Wallpapers & Quick Teams
 - Full Photo Mode unlocks & master mode, keyboard/mouse keybind persistence, flexible voice pack overlay (keep current / latest / off) & external hotfix override (`hotfix.zon`)
 - Interactive `--manage` console & bidirectional `.zon` save export/import (`--export` / `--import-zon`)
@@ -54,7 +54,7 @@ Loads `phaethon.zon` beside the executable by default (template: [packaging/phae
 .\zig-out\bin\Phaethon.exe --reset-hotfix
 ```
 
-`--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `battles [1..16]`, `battles export <1..16> <prefix>`, `loadout export <UID> <file.zon> <avatar1> ...`, `loadout apply <UID> <file.zon>`, `cleanup-discs preview|apply <UID> <trashed|unequipped>`, `schedule <file.zon>`, `practice off | <zone> <layer> [buff]`, `stop`, `help`.
+`--import-zon` validates every template/reference under the stopped directory lock, backs up the existing save under `backups/`, and preserves stored account credentials. Console commands (`--manage`): `list`, `status`, `inspect UID`, `edit UID <file.zon>`, `save UID`, `backup UID|all`, `kick UID`, `battles [1..16]`, `battles export <1..16> <prefix>`, `loadout export <UID> <file.zon> <avatar1> ...`, `loadout apply <UID> <file.zon>`, `cleanup-discs preview|apply <UID> <trashed|unequipped>`, `schedule <file.zon>`, `schedule set <1|shiyu|9|trial|16|extreme> <zone> [...]`, `practice off | <zone> <layer> [buff]`, `stop`, `help`.
 
 Tests:
 

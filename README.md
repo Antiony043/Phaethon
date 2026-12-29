@@ -23,7 +23,7 @@
 
 - 本地登录、主动退出登录即时落盘与多账号隔离存档（支持跨用户重建 UID 导入与满配预设）
 - 主城 NPC 与大世界探索（支持大世界编队携带邦布）
-- 自由训练（支持 VR 拍照活动覆写）、定期清扫与恶名狩猎（支持携带邦布进战）、式舆防卫战与危局强袭战（含重开）
+- 自由训练（支持 VR 拍照活动覆写）、定期清扫与恶名狩猎（支持携带邦布进战）、式舆防卫战（支持剧变节点改期）与危局强袭战（含重开与试炼/绝境改期）
 - 角色、音擎、驱动盘（含游戏内锁定/弃置/批量拆解）、时装、觉醒、动态壁纸与快捷配队
 - 拍照模式全解锁与大师模式、鼠键键位持久化、灵活语音包覆盖（保持当前 / 最新 / 关闭）及外置热更清单（`hotfix.zon`）
 - `--manage` 控制台管理与双向 `.zon` 文本存档导出/回导（`--export` / `--import-zon`）
@@ -54,7 +54,7 @@ zig build -Doptimize=ReleaseFast
 .\zig-out\bin\Phaethon.exe --reset-hotfix
 ```
 
-`--import-zon` 在停服独占锁下校验所有玩家模板与引用后原子写盘，保留目标账号原登录凭据并在 `backups/` 自动留存导入前备份。`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`battles [1..16]`、`battles export <1..16> <prefix>`、`loadout export <UID> <file.zon> <avatar1> ...`、`loadout apply <UID> <file.zon>`、`cleanup-discs preview|apply <UID> <trashed|unequipped>`、`schedule <file.zon>`、`practice off | <zone> <layer> [buff]`、`stop`、`help`。
+`--import-zon` 在停服独占锁下校验所有玩家模板与引用后原子写盘，保留目标账号原登录凭据并在 `backups/` 自动留存导入前备份。`--manage` 支持：`list`、`status`、`inspect UID`、`edit UID <file.zon>`、`save UID`、`backup UID|all`、`kick UID`、`battles [1..16]`、`battles export <1..16> <prefix>`、`loadout export <UID> <file.zon> <avatar1> ...`、`loadout apply <UID> <file.zon>`、`cleanup-discs preview|apply <UID> <trashed|unequipped>`、`schedule <file.zon>`、`schedule set <1|shiyu|9|trial|16|extreme> <zone> [...]`、`practice off | <zone> <layer> [buff]`、`stop`、`help`。
 
 测试命令：
 
