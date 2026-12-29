@@ -162,6 +162,24 @@ pub fn build(b: *std.Build) void {
     run_bench.has_side_effects = true;
     b.step("bench-packet-head", "Run PacketHead protobuf round-trip microbenchmark").dependOn(&run_bench.step);
 
+    const core_hotpaths_bench = b.addExecutable(.{
+        .name = "bench-core",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("tools/benchmarks/core_hotpaths.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{
+                .{ .name = "protocol", .module = protocol },
+                .{ .name = "game", .module = game },
+                .{ .name = "store", .module = store },
+            },
+        }),
+    });
+    core_hotpaths_bench.root_module.linkSystemLibrary("kernel32", .{ .use_pkg_config = .no });
+    const run_bench_core = b.addRunArtifact(core_hotpaths_bench);
+    run_bench_core.has_side_effects = true;
+    b.step("bench-core", "Run core offline hotpath microbenchmarks").dependOn(&run_bench_core.step);
+
     const tests = b.step("test", "Run all unit and fixed-port integration tests");
     const unit_tests = b.step("test-unit", "Run unit tests without fixed server ports");
     const integration_tests = b.step("test-integration", "Run core integration tests using fixed server ports");
