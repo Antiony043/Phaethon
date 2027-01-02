@@ -38,14 +38,16 @@ zig version
 zig build -Doptimize=ReleaseFast
 ```
 
-产物输出在 `zig-out/bin/` 目录。
+产物与默认配置文件 `phaethon.zon` 输出在 `zig-out/bin/` 目录。
 
 ## 配置与命令行
 
-默认读取可执行文件同目录的 `phaethon.zon`（配置模板见 [packaging/phaethon.zon](packaging/phaethon.zon)，可选外置热更模板见 [packaging/hotfix.zon](packaging/hotfix.zon)），监听 `127.0.0.1` 的 `20100/TCP`、`12401/TCP` 与 `20501/UDP`。已内置默认本地参数；如需自定义密钥，可用 `tools/New-PyroisServerKeys.ps1` 生成后在 `phaethon.zon` 中配置 `keys_path` 与 `client_secret_path`。
+默认读取可执行文件同目录的 `phaethon.zon`（源码构建已自动安装至 `zig-out/bin/phaethon.zon`，配置模板见 [packaging/phaethon.zon](packaging/phaethon.zon)，可选外置热更模板见 [packaging/hotfix.zon](packaging/hotfix.zon)），监听 `127.0.0.1` 的 `20100/TCP`、`12401/TCP` 与 `20501/UDP`。已内置默认本地参数；如需自定义本地 RSA 密钥对，可用 `tools/New-PyroisServerKeys.ps1` 生成 `private/keys.bin`（配置为 `keys_path`）及配套 `eous/` 公钥 XML（如需覆盖 `client_secret_path` 请单独提供对应文本文件）。
 
 ```powershell
-.\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--log-file phaethon.log] [--trace-game]
+.\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--data-dir <dir>] [--log-file phaethon.log] [--trace-game] [--backup-on-stop]
+.\zig-out\bin\Phaethon.exe --version
+.\zig-out\bin\Phaethon.exe --help
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --export <account-id> --output <export.zon>
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --import-zon <export.zon> [--target-uid <account-id>]
 .\zig-out\bin\Phaethon.exe --hotfix-status

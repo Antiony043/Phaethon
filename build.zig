@@ -87,6 +87,7 @@ pub fn build(b: *std.Build) void {
         .root_module = server_module,
     });
     const install_server = b.addInstallArtifact(server, .{});
+    const install_config = b.addInstallFile(b.path("packaging/phaethon.zon"), "bin/phaethon.zon");
     const install_license = b.addInstallFile(b.path("LICENSE"), "bin/LICENSE");
     const install_third_party = b.addInstallFile(b.path("THIRD_PARTY.md"), "bin/THIRD_PARTY.md");
     const install_assets_bincfg = b.addInstallDirectory(.{
@@ -133,6 +134,7 @@ pub fn build(b: *std.Build) void {
 
     const build_server = b.step("build-server", "Build and install Phaethon and assets");
     build_server.dependOn(&install_server.step);
+    build_server.dependOn(&install_config.step);
     build_server.dependOn(&install_license.step);
     build_server.dependOn(&install_third_party.step);
     build_server.dependOn(&install_assets_bincfg.step);

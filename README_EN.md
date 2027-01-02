@@ -38,14 +38,16 @@ zig version
 zig build -Doptimize=ReleaseFast
 ```
 
-Binaries and assets are written to `zig-out/bin/`.
+Binaries, assets, and the default `phaethon.zon` are written to `zig-out/bin/`.
 
 ## Configuration & CLI
 
-Loads `phaethon.zon` beside the executable by default (template: [packaging/phaethon.zon](packaging/phaethon.zon); optional external hotfix template: [packaging/hotfix.zon](packaging/hotfix.zon)), listening on `127.0.0.1` ports `20100/TCP`, `12401/TCP`, and `20501/UDP`. Built-in test defaults require no extra setup; optionally generate custom local keys with `tools/New-PyroisServerKeys.ps1` and set `keys_path` / `client_secret_path`.
+Loads `phaethon.zon` beside the executable by default (automatically installed to `zig-out/bin/phaethon.zon` on source builds; template: [packaging/phaethon.zon](packaging/phaethon.zon); optional external hotfix template: [packaging/hotfix.zon](packaging/hotfix.zon)), listening on `127.0.0.1` ports `20100/TCP`, `12401/TCP`, and `20501/UDP`. Built-in test defaults require no extra setup; optionally generate custom local RSA keys with `tools/New-PyroisServerKeys.ps1` to create `private/keys.bin` (for `keys_path`) and paired `eous/` public key XML files (provide `client_secret_path` separately if overriding the built-in client secret).
 
 ```powershell
-.\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--log-file phaethon.log] [--trace-game]
+.\zig-out\bin\Phaethon.exe --manage [--config .\phaethon.zon] [--data-dir <dir>] [--log-file phaethon.log] [--trace-game] [--backup-on-stop]
+.\zig-out\bin\Phaethon.exe --version
+.\zig-out\bin\Phaethon.exe --help
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --export <account-id> --output <export.zon>
 .\zig-out\bin\Phaethon.exe --config .\phaethon.zon --import-zon <export.zon> [--target-uid <account-id>]
 .\zig-out\bin\Phaethon.exe --hotfix-status
