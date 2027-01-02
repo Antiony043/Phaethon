@@ -81,6 +81,7 @@ pub fn build(b: *std.Build) void {
     server_module.addImport("store", store);
     server_module.addImport("release", release_module);
     server_module.addImport("logging", logging);
+    configurePhaethonResources(b, server_module);
 
     const server = b.addExecutable(.{
         .name = "Phaethon",
@@ -188,8 +189,19 @@ pub fn build(b: *std.Build) void {
     tests.dependOn(unit_tests);
     tests.dependOn(integration_tests);
 
+    const server_test_module = b.createModule(.{
+        .root_source_file = b.path("src/server/main.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+    server_test_module.addImport("phaethon", phaethon);
+    server_test_module.addImport("game", game);
+    server_test_module.addImport("store", store);
+    server_test_module.addImport("release", release_module);
+    server_test_module.addImport("logging", logging);
+
     unit_tests.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = protocol })).step);
-    unit_tests.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = server_module })).step);
+    unit_tests.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = server_test_module })).step);
 
     const TestSpec = struct {
         path: []const u8,
@@ -227,4 +239,20 @@ pub fn build(b: *std.Build) void {
         const test_group = if (spec.integration) integration_tests else unit_tests;
         test_group.dependOn(&b.addRunArtifact(unit).step);
     }
+}
+
+fn configurePhaethonResources(b: *std.Build, module: *std.Build.Module) void {
+    const version_str = @import("build.zig.zon").version;
+    const semver = comptime std.SemanticVersion.parse(version_str) catch @compileError("invalid build.zig.zon version");
+    const version_files = b.addWriteFiles();
+    _ = version_files.add("phaethon_version.h", b.fmt(
+        \\#define PHAETHON_VERSION_CSV {d},{d},{d},0
+        \\#define PHAETHON_VERSION_NUL "{s}\0"
+        \\#define PHAETHON_FILE_VERSION_NUL "{d}.{d}.{d}.0\0"
+        \\
+    , .{ semver.major, semver.minor, semver.patch, version_str, semver.major, semver.minor, semver.patch }));
+    module.addWin32ResourceFile(.{
+        .file = b.path("src/server/phaethon.rc"),
+        .include_paths = &.{ version_files.getDirectory(), b.path("assets/branding") },
+    });
 }
