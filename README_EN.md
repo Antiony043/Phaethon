@@ -1,9 +1,12 @@
-# Phaethon
-
-[简体中文](README.md) | English
-
-![version](https://img.shields.io/badge/version-0.2.6-blue)
-![license](https://img.shields.io/badge/license-AGPL--3.0--only-green)
+<div align="center">
+  <img src="assets/branding/Phaethon.png" alt="Phaethon" width="128" />
+  <h1>Phaethon</h1>
+  <p><a href="README.md">简体中文</a> | English</p>
+  <p>
+    <img src="https://img.shields.io/badge/version-0.2.6-blue" alt="version" />
+    <img src="https://img.shields.io/badge/license-AGPL--3.0--only-green" alt="license" />
+  </p>
+</div>
 
 A standalone, headless Windows x64 server emulator targeting client version `CNBetaWin3.5.3`. Protocol definitions and game data build on open-source research by **ReversedRooms** (see [THIRD_PARTY.md](THIRD_PARTY.md) for upstream repositories and pinned commits). Phaethon focuses on isolated binary save/backup management and server tooling; it is embedded in [Pyrois](https://github.com/Antiony043/Pyrois) and works alongside the [Eous](https://github.com/Antiony043/Eous) client patch.
 
@@ -69,7 +72,11 @@ zig build test-integration -j1 --summary all
 
 > **Note:** Phaethon is independently maintained. The author is **not** a member of or affiliated with ReversedRooms.
 
-Built on open-source protocol research and game data from **ReversedRooms** and **Xeon** (upstream repositories and pinned commits are maintained in [THIRD_PARTY.md](THIRD_PARTY.md)). ReversedRooms channels (please report Phaethon issues in this repository):
+Built on open-source protocol research and game data from **ReversedRooms** and **Xeon** (upstream repositories and pinned commits are maintained in [THIRD_PARTY.md](THIRD_PARTY.md)):
+
+- **Application Icon**: Artwork by **won戏疯子** ([assets/branding/SOURCE.md](assets/branding/SOURCE.md))
+
+ReversedRooms channels (please report Phaethon issues in this repository):
 
 - [ReversedRooms Discord](https://discord.xeondev.com) · [Telegram](https://t.me/reversedrooms)
 

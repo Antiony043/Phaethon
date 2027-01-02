@@ -8,5 +8,6 @@ Original Phaethon code is licensed under [AGPL-3.0-only](LICENSE) (`Copyright (C
 | analytics-server ([analytics.moe/analytics-server](https://gitea.com/analytics.moe/analytics-server) `3d719d6`, `a7f147a`, `8cc9a92`, `8fb41d0`, `4d9a6dc`, `931ab26`, `e4b1dab`) | `CNBetaWin3.5.3` official HTTPS CDN hotfix metadata (`8cc9a92`), served hotfix `21437789` passive/weapon CRIT Rate adjustments (`931ab26`), training restart reference (`e4b1dab`), and protocol/table definitions; AGPL-3.0 |
 | Client public key parameter | `src/protocol/fixtures/crypto/client-public.bin` (`5ba34ba3...`), AGPL-3.0 |
 | Zig & runtime libraries | Zig (MIT); mingw-w64 |
+| Branding icon | Original artwork by won戏疯子; hashes in [assets/branding/SOURCE.md](assets/branding/SOURCE.md) |
 
 Standalone server repository only (no Dear ImGui, Zift/zstd, stb, or Eous/Corona). See also [vendor/remielle/README.md](vendor/remielle/README.md).
