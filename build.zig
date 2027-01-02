@@ -34,18 +34,12 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    const ClientVersion = enum { cnbeta351, cnbeta353 };
-    const client_version = b.option(ClientVersion, "client_version", "Target client protocol version (default: cnbeta353)") orelse .cnbeta353;
-    const protocol_options = b.addOptions();
-    protocol_options.addOption(ClientVersion, "client_version", client_version);
-    const protocol_options_module = protocol_options.createModule();
 
     const protocol = b.createModule(.{
         .root_source_file = b.path("src/protocol/root.zig"),
         .target = target,
         .optimize = optimize,
     });
-    protocol.addImport("protocol_options", protocol_options_module);
     protocol.addAnonymousImport("initial_xorpad", .{
         .root_source_file = b.path(default_assets_subdir ++ "/initial_xorpad.bytes"),
     });
@@ -87,12 +81,14 @@ pub fn build(b: *std.Build) void {
     server_module.addImport("store", store);
     server_module.addImport("release", release_module);
     server_module.addImport("logging", logging);
+    configurePhaethonResources(b, server_module);
 
     const server = b.addExecutable(.{
         .name = "Phaethon",
         .root_module = server_module,
     });
     const install_server = b.addInstallArtifact(server, .{});
+    const install_config = b.addInstallFile(b.path("packaging/phaethon.zon"), "bin/phaethon.zon");
     const install_license = b.addInstallFile(b.path("LICENSE"), "bin/LICENSE");
     const install_third_party = b.addInstallFile(b.path("THIRD_PARTY.md"), "bin/THIRD_PARTY.md");
     const install_assets_bincfg = b.addInstallDirectory(.{
@@ -139,6 +135,7 @@ pub fn build(b: *std.Build) void {
 
     const build_server = b.step("build-server", "Build and install Phaethon and assets");
     build_server.dependOn(&install_server.step);
+    build_server.dependOn(&install_config.step);
     build_server.dependOn(&install_license.step);
     build_server.dependOn(&install_third_party.step);
     build_server.dependOn(&install_assets_bincfg.step);
@@ -168,14 +165,43 @@ pub fn build(b: *std.Build) void {
     run_bench.has_side_effects = true;
     b.step("bench-packet-head", "Run PacketHead protobuf round-trip microbenchmark").dependOn(&run_bench.step);
 
+    const core_hotpaths_bench = b.addExecutable(.{
+        .name = "bench-core",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("tools/benchmarks/core_hotpaths.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{
+                .{ .name = "protocol", .module = protocol },
+                .{ .name = "game", .module = game },
+                .{ .name = "store", .module = store },
+            },
+        }),
+    });
+    core_hotpaths_bench.root_module.linkSystemLibrary("kernel32", .{ .use_pkg_config = .no });
+    const run_bench_core = b.addRunArtifact(core_hotpaths_bench);
+    run_bench_core.has_side_effects = true;
+    b.step("bench-core", "Run core offline hotpath microbenchmarks").dependOn(&run_bench_core.step);
+
     const tests = b.step("test", "Run all unit and fixed-port integration tests");
     const unit_tests = b.step("test-unit", "Run unit tests without fixed server ports");
     const integration_tests = b.step("test-integration", "Run core integration tests using fixed server ports");
     tests.dependOn(unit_tests);
     tests.dependOn(integration_tests);
 
+    const server_test_module = b.createModule(.{
+        .root_source_file = b.path("src/server/main.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+    server_test_module.addImport("phaethon", phaethon);
+    server_test_module.addImport("game", game);
+    server_test_module.addImport("store", store);
+    server_test_module.addImport("release", release_module);
+    server_test_module.addImport("logging", logging);
+
     unit_tests.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = protocol })).step);
-    unit_tests.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = server_module })).step);
+    unit_tests.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = server_test_module })).step);
 
     const TestSpec = struct {
         path: []const u8,
@@ -213,4 +239,20 @@ pub fn build(b: *std.Build) void {
         const test_group = if (spec.integration) integration_tests else unit_tests;
         test_group.dependOn(&b.addRunArtifact(unit).step);
     }
+}
+
+fn configurePhaethonResources(b: *std.Build, module: *std.Build.Module) void {
+    const version_str = @import("build.zig.zon").version;
+    const semver = comptime std.SemanticVersion.parse(version_str) catch @compileError("invalid build.zig.zon version");
+    const version_files = b.addWriteFiles();
+    _ = version_files.add("phaethon_version.h", b.fmt(
+        \\#define PHAETHON_VERSION_CSV {d},{d},{d},0
+        \\#define PHAETHON_VERSION_NUL "{s}\0"
+        \\#define PHAETHON_FILE_VERSION_NUL "{d}.{d}.{d}.0\0"
+        \\
+    , .{ semver.major, semver.minor, semver.patch, version_str, semver.major, semver.minor, semver.patch }));
+    module.addWin32ResourceFile(.{
+        .file = b.path("src/server/phaethon.rc"),
+        .include_paths = &.{ version_files.getDirectory(), b.path("assets/branding") },
+    });
 }
